@@ -12,6 +12,8 @@ export type EducationRecord = {
   statusLabel: string
   academicStage: string
   description: string
+  image: string
+  imageAlt: string
 }
 
 export const educationRecords: EducationRecord[] = [
@@ -28,6 +30,8 @@ export const educationRecords: EducationRecord[] = [
     academicStage: 'SSC 2026',
     description:
       'A completed chapter from Charmohonpur High School under the Rajshahi Education Board — the first milestone in this archive.',
+    image: '/images/Charmohonpur High School.jpg',
+    imageAlt: 'Charmohonpur High School',
   },
   {
     id: 'hsc',
@@ -36,11 +40,13 @@ export const educationRecords: EducationRecord[] = [
     institution: 'Rajshahi Cantonment Public School',
     passingYear: 'To be added',
     board: 'To be added',
-    result: 'Result to be added',
+    result: 'To be added',
     status: 'ongoing',
     statusLabel: 'Currently Studying',
     academicStage: 'HSC',
     description:
       'An HSC first-year science student at Rajshahi Cantonment Public School. The next chapter is still being written.',
+    image: '/images/college-crest.jpg',
+    imageAlt: 'Crest of Rajshahi Cantonment Public School & College',
   },
 ]

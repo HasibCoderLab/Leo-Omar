@@ -51,7 +51,7 @@ export function ContactContent() {
           >
             <span
               aria-hidden="true"
-              className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0"
+              className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0"
             />
             <span className="relative flex size-11 shrink-0 items-center justify-center border border-current transition-colors duration-500 group-hover:border-paper">
               <Facebook size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -116,10 +116,11 @@ export function ContactContent() {
       </Reveal>
 
       <div className="mt-24 overflow-hidden lg:mt-32">
-        <motion.p
-          style={{ opacity: nameOpacity }}
-          className="select-none whitespace-nowrap font-display text-[clamp(4.2rem,17.5vw,17rem)] leading-[0.78] tracking-[-0.055em]"
-        >
+          <motion.p
+            aria-hidden="true"
+            style={{ opacity: nameOpacity }}
+            className="select-none whitespace-nowrap font-display text-[clamp(2.8rem,13vw,17rem)] leading-[0.78] tracking-[-0.055em]"
+          >
           {profile.first.toUpperCase()} {profile.last.toUpperCase()}
         </motion.p>
       </div>
@@ -127,7 +128,7 @@ export function ContactContent() {
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--line)] pt-5 label text-muted">
         <span>Personal Archive — {profile.location}</span>
         <span>© {new Date().getFullYear()} {profile.name}</span>
-        <Link to="/" className="group inline-flex items-center gap-2 transition-colors hover:text-accent">
+        <Link to="/" className="group inline-flex items-center gap-2 py-3 transition-colors hover:text-accent">
           Back to top
           <MoveUp
             size={14}
@@ -143,7 +144,7 @@ export function ContactContent() {
 
 export function Contact() {
   return (
-    <footer id="contact" className="scroll-mt-[72px] bg-ink text-paper">
+    <footer id="contact" className="scroll-mt-[var(--header-h)] bg-ink text-paper">
       <ContactContent />
     </footer>
   )

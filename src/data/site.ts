@@ -12,7 +12,6 @@ export const profile = {
   first: 'Leo',
   last: 'Omar',
   school: 'Rajshahi Cantonment Public School & College',
-  shortSchool: 'Rajshahi CP S & C',
   section: 'Science',
   status: 'HSC First Year',
   location: 'Rajshahi, Bangladesh',

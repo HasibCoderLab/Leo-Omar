@@ -34,19 +34,28 @@ function FlipCard({ record, index }: { record: EducationRecord; index: number })
   const completed = record.status === 'completed'
   const number = String(index + 1).padStart(2, '0')
 
+  const toggle = () => setFlipped((current) => !current)
+
   return (
-    <button
-      type="button"
-      onClick={() => setFlipped((current) => !current)}
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={toggle}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          toggle()
+        }
+      }}
       aria-pressed={flipped}
       aria-label={`${record.examination} — ${flipped ? 'show card front' : 'view details'}`}
-      className="group block w-full text-left"
+      className="group w-full cursor-pointer text-left"
     >
       <div className="[perspective:1400px]">
         <motion.div
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative h-[32rem] w-full [transform-style:preserve-3d]"
+          className="relative h-[34rem] w-full [transform-style:preserve-3d] sm:h-[32rem] lg:h-[30rem]"
         >
           <div
             className={`absolute inset-0 flex flex-col overflow-hidden border p-6 transition-colors duration-500 group-hover:border-accent [backface-visibility:hidden] sm:p-7 ${
@@ -118,21 +127,30 @@ function FlipCard({ record, index }: { record: EducationRecord; index: number })
               <span className="label text-muted">{number}</span>
             </div>
 
-            <div className="mt-6">
-              <p className="label text-muted">
-                {completed ? 'Result' : 'Academic result'}
-              </p>
+            <div className="mt-4 flex items-center gap-4 bg-surface p-2">
+              <img
+                src={record.image}
+                alt={record.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="h-14 w-14 shrink-0 object-contain"
+              />
+              <span className="label text-ink-soft">{record.level}</span>
+            </div>
+
+            <div className="mt-5">
+              <p className="label text-muted">{completed ? 'Result' : 'Academic result'}</p>
               <p
-                className={`mt-2 font-display text-[clamp(2.6rem,6vw,4rem)] leading-none ${
+                className={`mt-1 font-display text-[clamp(2.2rem,6vw,4rem)] leading-none ${
                   completed ? 'text-accent' : 'text-paper'
                 }`}
               >
                 {record.result}
               </p>
-              <div className="mt-4 h-px w-16 bg-accent" />
+              <div className="mt-3 h-px w-16 bg-accent" />
             </div>
 
-            <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[color:var(--line)] pt-4">
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[color:var(--line)] pt-3">
               <div>
                 <dt className="label text-muted">Examination</dt>
                 <dd className="mt-1 font-display text-base leading-tight">{record.examination}</dd>
@@ -155,14 +173,14 @@ function FlipCard({ record, index }: { record: EducationRecord; index: number })
               </div>
             </dl>
 
-            <p className="mt-auto pt-4 text-sm leading-[1.6] text-[color:var(--ink-soft)]">
+            <p className="mt-auto pt-3 text-sm leading-[1.55] text-[color:var(--ink-soft)]">
               {record.description}
             </p>
-            <p className="label mt-3 text-accent">Click to return</p>
+            <p className="label mt-2 text-accent">Click to return</p>
           </div>
         </motion.div>
       </div>
-    </button>
+    </div>
   )
 }
 

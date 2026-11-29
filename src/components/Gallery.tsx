@@ -32,6 +32,20 @@ export function Gallery() {
       if (event.key === 'Escape') close()
       if (event.key === 'ArrowRight') step(1)
       if (event.key === 'ArrowLeft') step(-1)
+      if (event.key !== 'Tab') return
+      const dialog = document.querySelector<HTMLElement>('[role="dialog"]')
+      if (!dialog) return
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button, a[href]'))
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
@@ -45,7 +59,7 @@ export function Gallery() {
   const active = activeIndex === null ? null : frames[activeIndex]
 
   return (
-    <section id="frames" className="scroll-mt-[72px] border-t border-line py-24 lg:py-36">
+    <section id="frames" className="scroll-mt-[var(--header-h)] border-t border-line py-24 lg:py-36">
       <div className="page-shell">
         <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -66,10 +80,17 @@ export function Gallery() {
               delay={(index % 3) * 0.07}
               className="mb-5 break-inside-avoid lg:mb-7"
             >
-              <button
-                type="button"
+              <div
+                role="button"
+                tabIndex={0}
                 onClick={() => open(index)}
-                className="group block w-full text-left"
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    open(index)
+                  }
+                }}
+                className="group w-full cursor-pointer text-left"
                 aria-label={`Open photograph: ${frame.title}`}
               >
                 <div className={`relative w-full overflow-hidden bg-paper-deep ${frame.ratio}`}>
@@ -85,12 +106,12 @@ export function Gallery() {
                   </span>
                 </div>
                 <div className="mt-3 flex items-baseline justify-between gap-3 border-t border-line pt-2.5">
-                  <span className="font-display text-xl leading-tight transition-colors group-hover:text-accent">
+                  <span className="min-w-0 break-words font-display text-xl leading-tight transition-colors group-hover:text-accent">
                     {frame.title}
                   </span>
                   <span className="label shrink-0 text-right text-muted">{frame.meta}</span>
                 </div>
-              </button>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -108,7 +129,7 @@ export function Gallery() {
             exit={{ opacity: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.3 }}
           >
-            <div className="page-shell flex h-[72px] shrink-0 items-center justify-between border-b border-[color:var(--line)]">
+            <div className="page-shell flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-[color:var(--line)]">
               <p className="label text-muted">
                 Frame {String(activeIndex! + 1).padStart(2, '0')} / {String(frames.length).padStart(2, '0')}
               </p>
@@ -116,7 +137,7 @@ export function Gallery() {
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="inline-flex size-10 items-center justify-center border border-[color:var(--line)] transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex size-11 items-center justify-center border border-[color:var(--line)] transition-colors hover:border-accent hover:text-accent"
                 aria-label="Close photograph viewer"
               >
                 <X size={18} strokeWidth={1.5} />
@@ -129,6 +150,7 @@ export function Gallery() {
                   key={active.id}
                   src={active.src}
                   alt={active.alt}
+                  decoding="async"
                   initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: reduceMotion ? 1 : 1.02 }}

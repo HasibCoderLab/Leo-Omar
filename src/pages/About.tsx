@@ -3,7 +3,7 @@ import { Quote } from '../components/School'
 
 export function About() {
   return (
-    <div className="pt-[72px]">
+    <div className="pt-[var(--header-h)]">
       <Marquee />
       <Profile />
       <Quote />

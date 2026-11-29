@@ -31,7 +31,7 @@ export function Marquee() {
 
 export function Profile() {
   return (
-    <section id="profile" className="scroll-mt-[72px] py-24 lg:py-36">
+    <section id="profile" className="scroll-mt-[var(--header-h)] py-24 lg:py-36">
       <div className="page-shell grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-3">
           <Reveal>
@@ -41,7 +41,10 @@ export function Profile() {
               <img
                 src="/images/college-crest.jpg"
                 alt="Crest of Rajshahi Cantonment Public School & College"
+                width={474}
+                height={484}
                 loading="lazy"
+                decoding="async"
                 className="photo block h-auto w-full object-contain"
               />
             </div>

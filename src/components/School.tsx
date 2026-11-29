@@ -12,7 +12,7 @@ export function School() {
   return (
     <section
       id="school"
-      className="scroll-mt-[72px] border-y border-line bg-surface py-24 lg:py-36"
+      className="scroll-mt-[var(--header-h)] border-y border-line bg-surface py-24 lg:py-36"
     >
       <div className="page-shell">
         <Reveal className="mb-14 flex flex-wrap items-center justify-between gap-4">

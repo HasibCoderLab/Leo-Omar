@@ -22,8 +22,8 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative z-10 pt-[72px]">
-      <div className="page-shell flex min-h-[calc(100svh-72px)] flex-col justify-between pb-8 pt-10 lg:pt-16">
+    <section id="top" className="relative z-10 pt-[var(--header-h)]">
+      <div className="page-shell flex min-h-[calc(100svh-var(--header-h))] flex-col justify-between pb-8 pt-10 lg:pt-16">
         <motion.div
           className="flex items-center justify-between gap-4"
           variants={container}
@@ -54,14 +54,14 @@ export function Hero() {
                 text={profile.first}
                 speed={110}
                 startDelay={400}
-                className="display-type block text-[clamp(5.5rem,17vw,15.5rem)] leading-[0.76]"
+                className="display-type block text-[clamp(4rem,17vw,15.5rem)] leading-[0.76]"
               />
               <Typewriter
                 text={profile.last}
                 speed={110}
                 startDelay={900}
                 trailing={<span className="text-ink">.</span>}
-                className="display-type block text-[clamp(5.5rem,17vw,15.5rem)] italic leading-[0.9] text-accent"
+                className="display-type block text-[clamp(4rem,17vw,15.5rem)] italic leading-[0.9] text-accent"
               />
             </motion.h1>
             <motion.p
@@ -78,9 +78,11 @@ export function Hero() {
           <motion.figure variants={line} className="lg:col-span-4 lg:pb-3">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper-deep sm:max-w-sm lg:ml-auto">
               <img
-                src="/images/portrait-main.jpg"
-                alt="Leo Omar in his school uniform, holding a book"
-                className="photo h-full w-full object-cover object-[50%_25%]"
+                 src="/images/portrait-main.jpg"
+                 alt="Leo Omar in his school uniform, holding a book"
+                 width={1536}
+                 height={2048}
+                 className="photo h-full w-full object-cover object-[50%_25%]"
                 fetchPriority="high"
               />
             </div>
@@ -109,7 +111,7 @@ export function Hero() {
             <motion.div variants={line}>
               <Link
                 to="/about"
-                className="label inline-flex items-center gap-3 text-ink-soft transition-colors hover:text-accent"
+                className="label inline-flex items-center gap-3 py-3 text-ink-soft transition-colors hover:text-accent"
               >
                 Scroll to read
                 <ArrowDown size={15} strokeWidth={1.5} aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, Moon, Sun, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { navItems, profile } from '../data/site'
 import type { Theme } from '../hooks/useTheme'
@@ -10,39 +10,60 @@ type NavProps = {
   onToggleTheme: () => void
 }
 
-export function Nav({ theme, onToggleTheme }: NavProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const reduceMotion = useReducedMotion()
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [menuOpen])
-
-  const themeButton = (
+function ThemeButton({ theme, onToggleTheme }: NavProps) {
+  return (
     <button
       type="button"
       onClick={onToggleTheme}
-      className="inline-flex size-10 items-center justify-center border border-line transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex size-11 items-center justify-center border border-line transition-colors hover:border-accent hover:text-accent md:size-10"
       aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
     >
       {theme === 'light' ? <Moon size={16} strokeWidth={1.5} /> : <Sun size={16} strokeWidth={1.5} />}
     </button>
   )
+}
+
+export function Nav({ theme, onToggleTheme }: NavProps) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const firstLinkRef = useRef<HTMLAnchorElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const menuButton = menuButtonRef.current
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key !== 'Tab') return
+      const focusable = document.querySelectorAll<HTMLElement>(
+        '#mobile-menu a, #mobile-menu button',
+      )
+      if (!focusable.length) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    firstLinkRef.current?.focus()
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
+      menuButton?.focus()
+    }
+  }, [menuOpen])
 
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
-        <div className="page-shell flex h-[72px] items-center justify-between gap-6">
-          <Link to="/" className="group flex items-baseline gap-3" aria-label="Home">
+        <div className="page-shell flex h-[var(--header-h)] items-center justify-between gap-6">
+          <Link to="/" className="group flex items-baseline gap-3 py-2" aria-label="Home">
             <span className="font-display text-2xl leading-none tracking-tight">L.O.</span>
             <span className="label hidden text-muted sm:inline">Personal Archive</span>
           </Link>
@@ -54,7 +75,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `label transition-colors hover:text-accent ${
+                  `label py-3 transition-colors hover:text-accent ${
                     isActive ? 'text-accent' : 'text-ink-soft'
                   }`
                 }
@@ -67,16 +88,21 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
 
           <div className="flex items-center gap-3">
             <span className="label hidden text-muted lg:inline">{profile.location}</span>
-            <div className="hidden md:block">{themeButton}</div>
+            <div className="hidden md:block">
+              <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
+            </div>
             <div className="flex items-center gap-2">
-              <div className="md:hidden">{themeButton}</div>
+              <div className="md:hidden">
+                <ThemeButton theme={theme} onToggleTheme={onToggleTheme} />
+              </div>
               <button
+                ref={menuButtonRef}
                 type="button"
-                className="inline-flex size-10 items-center justify-center border border-line md:hidden"
+                className="inline-flex size-11 items-center justify-center border border-line md:hidden"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
-                aria-controls="mobile-menu"
+                aria-controls={menuOpen ? 'mobile-menu' : undefined}
               >
                 {menuOpen ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
               </button>
@@ -89,7 +115,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
         {menuOpen && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 flex flex-col bg-paper pt-[72px] md:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-paper pt-[var(--header-h)] md:hidden"
             initial={{ opacity: 0, y: reduceMotion ? 0 : -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reduceMotion ? 0 : -20 }}
@@ -107,9 +133,10 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
                   }}
                 >
                   <Link
+                    ref={index === 0 ? firstLinkRef : undefined}
                     to={item.path}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-baseline justify-between border-b border-line py-5 font-display text-5xl leading-none"
+                    className="flex items-baseline justify-between gap-4 border-b border-line py-4 font-display text-4xl leading-none sm:text-5xl"
                   >
                     {item.label}
                     <span className="label text-muted">{item.index}</span>
