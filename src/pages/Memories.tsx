@@ -1,6 +1,6 @@
 import { Gallery } from '../components/Gallery'
 
-export function Projects() {
+export function Memories() {
   return (
     <div className="pt-[var(--header-h)]">
       <Gallery />

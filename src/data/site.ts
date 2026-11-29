@@ -22,7 +22,7 @@ export const navItems = [
   { id: 'home', label: 'Home', index: '01', path: '/' },
   { id: 'about', label: 'About', index: '02', path: '/about' },
   { id: 'education', label: 'Education', index: '03', path: '/education' },
-  { id: 'projects', label: 'Projects', index: '04', path: '/projects' },
+  { id: 'memories', label: 'Memories', index: '04', path: '/memories' },
   { id: 'contact', label: 'Contact', index: '05', path: '/contact' },
 ] as const
 

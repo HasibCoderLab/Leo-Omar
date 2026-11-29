@@ -22,9 +22,9 @@ const pages: Record<string, PageMeta> = {
     description:
       'The academic journey of Leo Omar: completed SSC at Charmohonpur High School and ongoing HSC in Rajshahi.',
   },
-  '/projects': {
-    title: 'Frames — Leo Omar',
-    description: 'A small shelf of photographs and moments kept by Leo Omar.',
+  '/memories': {
+    title: 'Memories — Leo Omar',
+    description: 'A small shelf of photographs and memories kept by Leo Omar.',
   },
   '/contact': {
     title: 'Contact — Leo Omar',

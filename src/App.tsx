@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Contact } from './components/Contact'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Nav } from './components/Nav'
@@ -10,7 +10,7 @@ import { ContactPage } from './pages/ContactPage'
 import { Education } from './pages/Education'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
-import { Projects } from './pages/Projects'
+import { Memories } from './pages/Memories'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -47,7 +47,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/education" element={<Education />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/memories" element={<Memories />} />
+            <Route path="/projects" element={<Navigate to="/memories" replace />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
