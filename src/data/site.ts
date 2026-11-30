@@ -16,6 +16,10 @@ export const profile = {
   status: 'HSC First Year',
   location: 'Rajshahi, Bangladesh',
   facebook: 'https://www.facebook.com/leo.omar.489581',
+}
+
+export const developer = {
+  name: 'Hasib Hasan',
   whatsapp: 'https://wa.me/8801872016268',
   whatsappNumber: '01872016268',
 }

@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { ArrowUpRight, Facebook, MessageCircle, MoveUp } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { navItems, profile } from '../data/site'
+import { developer, navItems, profile } from '../data/site'
 import { Reveal } from './Reveal'
 
 export function ContactContent() {
@@ -71,35 +71,6 @@ export function ContactContent() {
               className="relative shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </a>
-
-          <a
-            href={profile.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative flex items-center gap-4 overflow-hidden border border-[color:var(--line)] px-5 py-5 text-paper transition-colors duration-500 hover:border-accent"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -translate-x-full bg-accent transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-focus-visible:translate-x-0"
-            />
-            <span className="relative flex size-11 shrink-0 items-center justify-center border border-current transition-colors duration-500 group-hover:border-paper">
-              <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <span className="relative flex-1">
-              <span className="label block opacity-60 transition-opacity duration-500 group-hover:opacity-90">
-                Let's connect
-              </span>
-              <span className="mt-1 block font-display text-xl leading-none">
-                WhatsApp — {profile.whatsappNumber}
-              </span>
-            </span>
-            <ArrowUpRight
-              size={18}
-              strokeWidth={1.5}
-              aria-hidden="true"
-              className="relative shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </a>
         </div>
       </Reveal>
 
@@ -157,6 +128,23 @@ export function ContactContent() {
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[color:var(--line)] pt-5 label text-muted">
         <span>Personal Archive — {profile.location}</span>
         <span>© {new Date().getFullYear()} {profile.name}</span>
+        <a
+          href={developer.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Design Developed by ${developer.name} — WhatsApp ${developer.whatsappNumber}`}
+          className="group inline-flex items-center gap-2 py-3 transition-colors hover:text-accent"
+        >
+          <span className="bg-accent px-3 py-1 font-black uppercase tracking-wide text-ink text-sm sm:text-base">
+            Design Developed by {developer.name}
+          </span>
+          <MessageCircle
+            size={14}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </a>
         <Link to="/" className="group inline-flex items-center gap-2 py-3 transition-colors hover:text-accent">
           Back to top
           <MoveUp
