@@ -25,9 +25,24 @@ function ThemeButton({ theme, onToggleTheme }: NavProps) {
 
 export function Nav({ theme, onToggleTheme }: NavProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const reduceMotion = useReducedMotion()
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      const delta = y - lastScrollY.current
+      if (y < 80) setHidden(false)
+      else if (delta > 4) setHidden(true)
+      else if (delta < -4) setHidden(false)
+      lastScrollY.current = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -61,7 +76,11 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper"
+        animate={{ y: hidden && !menuOpen ? '-100%' : 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="page-shell flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link to="/" className="group flex items-baseline gap-3 py-2" aria-label="Home">
             <span className="font-display text-2xl leading-none tracking-tight">L.O.</span>
@@ -109,7 +128,7 @@ export function Nav({ theme, onToggleTheme }: NavProps) {
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {menuOpen && (
